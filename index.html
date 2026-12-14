@@ -316,6 +316,22 @@
             box-shadow: 0 0 10px rgba(0,0,0,0.6);
             transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.4); 
             animation: continuousPulseWave 5s infinite ease-in-out;
+            
+            /* Centered Node Numbers */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.72rem;
+            font-weight: 700;
+            line-height: 1;
+            color: #011508 !important;
+        }
+
+        /* High contrast white numbers for darker node circles */
+        .node-dp .scale-circle,
+        .node-rng .scale-circle,
+        .node-asr .scale-circle {
+            color: #ffffff !important;
         }
 
         @keyframes continuousPulseWave {
@@ -477,7 +493,7 @@
                 display: none;
             }
             .scale-label { font-size: 0.72rem; top: -20px; }
-            .scale-circle { width: 16px; height: 16px; }
+            .scale-circle { width: 16px; height: 16px; font-size: 0.6rem; }
         }
 
         .scrolling-wrapper {
@@ -1119,83 +1135,83 @@
         <div class="risk-scale">
             <div class="scale-node node-sa">
                 <span class="scale-label">SA</span>
-                <div class="scale-circle"></div>
+                <div class="scale-circle">1</div>
             </div>
             <div class="scale-node node-point">
                 <span class="scale-label">Pt</span>
-                <div class="scale-circle"></div>
+                <div class="scale-circle">2</div>
             </div>            
             <div class="scale-node node-blade">
                 <span class="scale-label">Bl</span>
-                <div class="scale-circle"></div>
+                <div class="scale-circle">3</div>
             </div>    
             <div class="scale-node node-beam">
                 <span class="scale-label">Bm</span>
-                <div class="scale-circle"></div>
+                <div class="scale-circle">4</div>
             </div>            
             <div class="scale-node node-shdw">
                 <span class="scale-label">Shw</span>
-                <div class="scale-circle"></div>
+                <div class="scale-circle">5</div>
             </div>         
             <div class="scale-node node-twstr">
                 <span class="scale-label">Twr</span>
-                <div class="scale-circle"></div>
+                <div class="scale-circle">6</div>
             </div>            
             <div class="scale-node node-db">
                 <span class="scale-label">DF</span>
-                <div class="scale-circle"></div>
+                <div class="scale-circle">7</div>
             </div>  
             <div class="scale-node node-dba">
                 <span class="scale-label">DA</span>
-                <div class="scale-circle"></div>
+                <div class="scale-circle">8</div>
             </div>
             <div class="scale-node node-slt">
                 <span class="scale-label">Slt</span>
-                <div class="scale-circle"></div>
+                <div class="scale-circle">9</div>
             </div>
             <div class="scale-node node-frs">
                 <span class="scale-label">Frs</span>
-                <div class="scale-circle"></div>
+                <div class="scale-circle">10</div>
             </div>           
             <div class="scale-node node-slssnc">
                 <span class="scale-label">SS</span>
-                <div class="scale-circle"></div>
+                <div class="scale-circle">11</div>
             </div>            
             <div class="scale-node node-dp">
                 <span class="scale-label">Dp</span>
-                <div class="scale-circle"></div>
+                <div class="scale-circle">12</div>
             </div>            
             <div class="scale-node node-mg">
                 <span class="scale-label">Mg</span>
-                <div class="scale-circle"></div>
+                <div class="scale-circle">13</div>
             </div>
             <div class="scale-node node-rng">
                 <span class="scale-label">Rng</span>
-                <div class="scale-circle"></div>
+                <div class="scale-circle">14</div>
             </div>  
             <div class="scale-node node-flw">
                 <span class="scale-label">Flw</span>
-                <div class="scale-circle"></div>
+                <div class="scale-circle">15</div>
             </div>            
             <div class="scale-node node-mstr">
                 <span class="scale-label">Mst</span>
-                <div class="scale-circle"></div>
+                <div class="scale-circle">16</div>
             </div>            
             <div class="scale-node node-asr">
                 <span class="scale-label">Asr</span>
-                <div class="scale-circle"></div> 
+                <div class="scale-circle">17</div> 
             </div>            
             <div class="scale-node node-kng">
                 <span class="scale-label">Kng</span>
-                <div class="scale-circle"></div>
+                <div class="scale-circle">18</div>
             </div>    
             <div class="scale-node node-pls">
                 <span class="scale-label">Pls</span>
-                <div class="scale-circle"></div>
+                <div class="scale-circle">19</div>
             </div>            
             <div class="scale-node node-pgtry">
                 <span class="scale-label">Pgt</span>
-                <div class="scale-circle"></div>
+                <div class="scale-circle">20</div>
             </div>
         </div>
     </div>
