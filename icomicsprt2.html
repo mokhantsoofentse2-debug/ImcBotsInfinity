@@ -102,13 +102,14 @@
         .will-change-transform {
             will-change: transform, width, height, top, left, border-radius;
         }
-        /* --- LIVING AI WIDGET INTERFACE  --- */
+
+        /* --- LIVING AI WIDGET INTERFACE --- */
         #ai-widget-container {
             position: fixed;
             bottom: 35px;
             right: 25px;
             z-index: 1000;
-            font-family: 'Lexend Deca', sans-serif;
+            font-family: 'Montserrat', sans-serif;
         }
         .ai-core-orb {
             width: 80px;
@@ -234,7 +235,6 @@
     <main class="relative z-10 flex flex-col items-center px-4 py-12 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         
         <header class="flex flex-col items-center justify-center mb-12 md:mb-16 w-full text-center">
-            <!-- Added cursor-zoom-in and an ID to the badge container for JS targeting -->
             <div id="badge-container" class="w-28 h-28 md:w-40 md:h-40 rounded-full border-2 border-[#09a855] box-glow-emerald overflow-hidden mb-6 md:mb-8 transition-transform duration-500 hover:scale-105 flex items-center justify-center bg-black/50 p-1 cursor-zoom-in">
                 <img id="main-badge" src="comiccvr.png" alt="IMC Badge" class="w-full h-full object-cover rounded-full" onerror="this.onerror=null; this.src='https://placehold.co/200/02592d/fff?text=IMC'">
             </div>
@@ -249,7 +249,7 @@
             <div class="h-1 w-24 bg-gradient-to-r from-transparent via-[#09a855] to-transparent mt-4 opacity-70"></div>
         </header>
 
-        <div class="glass-card max-w-3xl w-full rounded-2xl p-6 md:p-10 mb-16 md:mb-20 relative overflow-hidden group">
+        <div id="origin-card" class="glass-card max-w-3xl w-full rounded-2xl p-6 md:p-10 mb-16 md:mb-20 relative overflow-hidden group">
             <div class="absolute -top-20 -right-20 w-40 h-40 bg-[#058743] rounded-full blur-[80px] opacity-20 group-hover:opacity-40 transition-opacity duration-700"></div>
             <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#02592d] via-[#09a855] to-[#02592d]"></div>
             
@@ -261,6 +261,7 @@
                 and all in hopes for my readers to appreciate my great inventions."
             </p>
         </div>
+
         <!-- Season 2 Header -->
         <div class="text-center my-6">
             <h6 class="font-cinzel text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black tracking-widest text-transparent bg-clip-text bg-gradient-to-b from-white via-gray-200 to-[#058743] text-glow-emerald m-0 leading-none">
@@ -268,6 +269,7 @@
             </h6>
         </div>
         <br>
+
         <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8 w-full list-none p-0 m-0 mb-20 md:mb-24">
             
             <li class="glass-card rounded-2xl p-4 md:p-5 flex flex-col transition-all duration-500 hover:-translate-y-3 hover:border-[#09a855]/60 hover:shadow-[0_20px_40px_-10px_rgba(5,135,67,0.4)] group max-w-sm mx-auto sm:max-w-none w-full">
@@ -294,13 +296,14 @@
             </a>
         </div>
 
-        <div class="w-full flex justify-center pb-24 md:pb-8"> <!-- Added bottom padding to prevent cart overlap -->
+        <div class="w-full flex justify-center pb-24 md:pb-8">
             <a href="icomics.html" class="glass-card inline-block px-8 py-3 md:px-10 md:py-4 rounded-full border border-[#058743]/50 text-white font-cinzel font-bold text-lg md:text-xl uppercase tracking-widest transition-all duration-300 hover:bg-[#058743]/20 hover:scale-105 hover:shadow-[0_0_30px_rgba(5,135,67,0.6)]">
                 Season 1
             </a>
         </div>
         
     </main>
+
     <div id="ai-widget-container">
         <div class="ai-core-orb" onclick="toggleAIChat()">
             <svg viewBox="0 0 100 100">
@@ -339,6 +342,7 @@
             </div>
         </div>
     </div>
+
     <script>
         // ==========================================
         // 1. FLIP ANIMATION FOR BADGE
@@ -355,33 +359,27 @@
         badgeContainer.addEventListener('click', () => {
             if (isExpanded) return;
             
-            // Get exact coordinates of the circle
             originalRect = badgeContainer.getBoundingClientRect();
             
-            // 1. FIRST: Set initial state matching the exact original dimensions/position
             expandedImg.src = originalBadge.src;
             expandedImg.style.width = `${originalRect.width}px`;
             expandedImg.style.height = `${originalRect.height}px`;
             expandedImg.style.top = `${originalRect.top}px`;
             expandedImg.style.left = `${originalRect.left}px`;
-            expandedImg.style.borderRadius = '9999px'; // Start as perfect circle
-            expandedImg.style.transform = 'none'; // Clear any centering transforms
+            expandedImg.style.borderRadius = '9999px';
+            expandedImg.style.transform = 'none';
             
-            // Show modal overlay and hide original image slightly
             modal.classList.remove('opacity-0', 'pointer-events-none');
             originalBadge.style.opacity = '0'; 
             
-            // 2. INVERT: Force the browser to register the initial layout before moving
             expandedImg.offsetHeight; 
             
-            // 3. PLAY: Animate to the center of the screen
-            // We use vw/vh to calculate a cinematic size, maintaining aspect ratio
             expandedImg.style.width = '80vmin';
-            expandedImg.style.height = '80vmin'; // Assuming the original image is square
+            expandedImg.style.height = '80vmin';
             expandedImg.style.top = '50%';
             expandedImg.style.left = '50%';
-            expandedImg.style.transform = 'translate(-50%, -50%)'; // True centering
-            expandedImg.style.borderRadius = '2rem'; // Smooth rounded corners instead of circle
+            expandedImg.style.transform = 'translate(-50%, -50%)';
+            expandedImg.style.borderRadius = '2rem';
             
             hintText.classList.remove('opacity-0');
             isExpanded = true;
@@ -392,43 +390,36 @@
             
             hintText.classList.add('opacity-0');
             
-            // REVERSE PLAY: Send it back to the saved bounding rect coordinates
             expandedImg.style.width = `${originalRect.width}px`;
             expandedImg.style.height = `${originalRect.height}px`;
             expandedImg.style.top = `${originalRect.top}px`;
             expandedImg.style.left = `${originalRect.left}px`;
-            expandedImg.style.transform = 'none'; // Remove the -50% translation
-            expandedImg.style.borderRadius = '9999px'; // Return to circle
+            expandedImg.style.transform = 'none';
+            expandedImg.style.borderRadius = '9999px';
             
-            // Fade out the dark background overlay
             modal.classList.add('opacity-0', 'pointer-events-none');
             
-            // Once transition finishes, reveal original and clean up
             setTimeout(() => {
                 originalBadge.style.opacity = '1';
                 isExpanded = false;
-            }, 700); // Matches CSS transition duration
+            }, 700);
         });
 
-// ==========================================
-        // 2. SHOPPING CART FUNCTIONALITY (UPDATED)
+        // ==========================================
+        // 2. SHOPPING CART FUNCTIONALITY
         // ==========================================
         let cartTotal = 0;
-        let totalItems = 0; // Tracks the total number of items to show/hide the cart
+        let totalItems = 0;
         const cartTotalElement = document.getElementById('cart-total');
         const cartPanel = document.getElementById('cart-panel');
 
-        // Select all the purchase links
         document.querySelectorAll('.cart-btn').forEach(button => {
-            // Stop the link from actually navigating
             button.addEventListener('click', (e) => e.preventDefault());
             
-            // Grab the text (e.g., "R10.00"), remove the "R", and parse to a float
             const priceText = button.querySelector('p').innerText;
             const priceValue = parseFloat(priceText.replace('R', ''));
             let quantity = 0;
             
-            // Dynamically inject the + and - controls into the existing button
             button.innerHTML = `
                 <div class="flex items-center justify-between w-full text-white px-2">
                     <div class="decrease-btn w-8 h-8 rounded-full bg-black/20 hover:bg-black/50 flex items-center justify-center font-bold text-xl cursor-pointer transition-all hover:scale-110 active:scale-95">-</div>
@@ -444,22 +435,17 @@
             const increaseBtn = button.querySelector('.increase-btn');
             const qtyDisplay = button.querySelector('.qty-display');
 
-            // Function to handle price and quantity changes
             const updateCart = (change) => {
-                if (quantity + change < 0) return; // Prevent quantity from going below 0
+                if (quantity + change < 0) return;
                 
-                // Update local item quantity
                 quantity += change;
                 qtyDisplay.innerText = quantity;
                 
-                // Update global cart variables
                 cartTotal += (priceValue * change);
                 totalItems += change;
                 
-                // Update UI text
                 cartTotalElement.innerText = `R${Math.max(0, cartTotal).toFixed(2)}`;
                 
-                // Slide up the floating panel if items exist, hide if empty
                 if (totalItems > 0) {
                     cartPanel.classList.remove('translate-y-full');
                 } else {
@@ -467,109 +453,120 @@
                 }
             };
 
-            // Event listener for decrementing 
             decreaseBtn.addEventListener('click', (e) => {
-                e.stopPropagation(); // Prevents the parent button's click event from firing
+                e.stopPropagation();
                 updateCart(-1);
             });
 
-            // Event listener for incrementing
             increaseBtn.addEventListener('click', (e) => {
                 e.stopPropagation(); 
                 updateCart(1);
             });
         });
-/* --- LIVING AI CORE LOGIC ENGINE --- */
-    const aiMessages = {
-        start: {
-            text: "Greetings. I am Blade, the integrated artificial intelligence powering the IMCBOT framework & welcome to the IMCBOTS Comics Universe Season 2 page, Please select your option below:",
-            options: [
-                { text: "View Banking & Payment Protocols", next: "bank_info" },
-                { text: "About The Creator (IndiceMoCash)", next: "IndiceMoCash" },
-                { text: "Experience and understand the origins of the imcbots universe", next: "Season1" }
-            ]
-        },        
-        Season1: {
-            text: "Review season 1....The first season showcases the imc ronin origins, and their evolution onto the universe(very interesting).",
-            options: [
-                { text: "Launch Comics ➔", link: "icomics.html" },
-                { text: "Return to Core Matrix", next: "start" }
-            ]
-        },        
-        bank_info: {
-            text: "Payment routing protocols initialized. Secure your automated trading systems directly via our registered Capitec Savings gateway.",
-            options: [
-                { text: "Open Banking Details ➔", link: "setup.html?bot=bank" },
-                { text: "Return to Core Matrix", next: "start" }
-            ]
-        },
-        IndiceMoCash: {
-            text: "Accessing creator logs. Discover the origins of the IMCBOT algorithmic framework and the developmental history of IndiceMoCash.",
-            options: [
-                { 
-                    text: "Open Owner Bio ➔", 
-                    action: () => {
-                        const content = document.getElementById('ownerContent');
-                        const header = document.getElementById('ownerHeader');
-                        content.style.display = 'block';
-                        header.innerHTML = 'About The Owner ▴';
-                        header.parentElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    }
-                },
-                { text: "Return to Core Matrix", next: "start" }
-            ]
-        }
-    };
 
-    let chatInitialized = false;
-
-    function toggleAIChat() {
-        const win = document.getElementById('aiChatWindow');
-        if (win.style.display === 'flex') {
-            win.style.display = 'none';
-        } else {
-            win.style.display = 'flex';
-            if (!chatInitialized) {
-                loadAINode("start");
-                chatInitialized = true;
+        /* --- LIVING AI CORE LOGIC ENGINE --- */
+        const aiMessages = {
+            start: {
+                text: "Greetings. I am Blade, the integrated artificial intelligence powering the IMCBOT framework & welcome to the IMCBOTS Comics Universe Season 2 page. Please select your option below:",
+                options: [
+                    { text: "View Banking & Payment Protocols", next: "bank_info" },
+                    { text: "About The Creator (IndiceMoCash)", next: "IndiceMoCash" },
+                    { text: "Experience and understand the origins of the imcbots universe", next: "Season1" }
+                ]
+            },        
+            Season1: {
+                text: "Review season 1....The first season showcases the imc ronin origins, and their evolution onto the universe(very interesting).",
+                options: [
+                    { text: "Launch Comics ➔", link: "icomics.html" },
+                    { text: "Return to Core Matrix", next: "start" }
+                ]
+            },        
+            bank_info: {
+                text: "Payment routing protocols initialized. Secure your automated trading systems directly via our registered Capitec Savings gateway.",
+                options: [
+                    { text: "Open Banking Details ➔", link: "setup.html?bot=bank" },
+                    { text: "Return to Core Matrix", next: "start" }
+                ]
+            },
+            IndiceMoCash: {
+                text: "Accessing creator logs. Discover the origins of the IMCBOT algorithmic framework and the developmental history of IndiceMoCash.",
+                options: [
+                    { 
+                        text: "Jump to Origin Story ➔", 
+                        action: () => {
+                            const content = document.getElementById('ownerContent');
+                            const header = document.getElementById('ownerHeader');
+                            const originCard = document.getElementById('origin-card');
+                            if (content && header) {
+                                content.style.display = 'block';
+                                header.innerHTML = 'About The Owner ▴';
+                                header.parentElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            } else if (originCard) {
+                                originCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            }
+                        }
+                    },
+                    { text: "Return to Core Matrix", next: "start" }
+                ]
             }
-        }
-    }
+        };
 
-    function loadAINode(nodeKey) {
-        const node = aiMessages[nodeKey];
-        const textContainer = document.getElementById('aiResponse');
-        const optionsContainer = document.getElementById('aiOptions');
-        
-        textContainer.innerHTML = "";
-        optionsContainer.innerHTML = "";
-        
-        let i = 0;
-        function typeWriter() {
-            if (i < node.text.length) {
-                textContainer.innerHTML += node.text.charAt(i);
-                i++;
-                setTimeout(typeWriter, 15);
+        let chatInitialized = false;
+        let typingTimer = null;
+
+        function toggleAIChat() {
+            const win = document.getElementById('aiChatWindow');
+            if (win.style.display === 'flex') {
+                win.style.display = 'none';
             } else {
-                node.options.forEach(opt => {
-                    const btn = document.createElement('button');
-                    btn.className = 'ai-btn';
-                    btn.innerText = opt.text;
-                    
-                    if (opt.link) {
-                        btn.onclick = () => { window.location.href = opt.link; }; 
-                    } else if (opt.action) {
-                        btn.onclick = opt.action; 
-                    } else {
-                        btn.onclick = () => { loadAINode(opt.next); }; 
-                    }
-                    
-                    optionsContainer.appendChild(btn);
-                });
+                win.style.display = 'flex';
+                if (!chatInitialized) {
+                    loadAINode("start");
+                    chatInitialized = true;
+                }
             }
         }
-        typeWriter();
-    }        
+
+        function loadAINode(nodeKey) {
+            const node = aiMessages[nodeKey];
+            if (!node) return;
+
+            if (typingTimer) {
+                clearTimeout(typingTimer);
+            }
+
+            const textContainer = document.getElementById('aiResponse');
+            const optionsContainer = document.getElementById('aiOptions');
+            
+            textContainer.innerHTML = "";
+            optionsContainer.innerHTML = "";
+            
+            let i = 0;
+            function typeWriter() {
+                if (i < node.text.length) {
+                    textContainer.innerHTML += node.text.charAt(i);
+                    i++;
+                    typingTimer = setTimeout(typeWriter, 15);
+                } else {
+                    node.options.forEach(opt => {
+                        const btn = document.createElement('button');
+                        btn.className = 'ai-btn';
+                        btn.innerText = opt.text;
+                        
+                        if (opt.link) {
+                            btn.onclick = () => { window.location.href = opt.link; }; 
+                        } else if (opt.action) {
+                            btn.onclick = opt.action; 
+                        } else {
+                            btn.onclick = () => { loadAINode(opt.next); }; 
+                        }
+                        
+                        optionsContainer.appendChild(btn);
+                    });
+                }
+            }
+            typeWriter();
+        }        
     </script>
 </body>
 </html>
