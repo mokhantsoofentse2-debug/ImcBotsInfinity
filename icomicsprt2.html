@@ -301,7 +301,44 @@
         </div>
         
     </main>
+    <div id="ai-widget-container">
+        <div class="ai-core-orb" onclick="toggleAIChat()">
+            <svg viewBox="0 0 100 100">
+                <defs>
+                    <filter id="emeraldGlow" x="-50%" y="-50%" width="200%" height="200%">
+                        <feGaussianBlur stdDeviation="2" result="blur" />
+                        <feMerge>
+                            <feMergeNode in="blur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
 
+                <path d="M 60 50 L 70 80 L 40 80 L 45 50 Z" fill="#011508" stroke="#058743" stroke-width="1.5"/>
+                <path d="M 35 80 C 35 60 75 60 75 80 Z" fill="#0F5132" stroke="#058743" stroke-width="2"/>
+                <path d="M 55 35 L 55 60 L 35 55 L 30 45 L 45 35 Z" fill="#0a0a0a" stroke="#058743" stroke-width="1.5"/>
+                <circle cx="40" cy="45" r="2.5" fill="#39FF14" filter="url(#emeraldGlow)"/>
+                <path d="M 35 42 L 45 44" stroke="#058743" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M 32 52 L 40 54" stroke="#058743" stroke-width="1" stroke-linecap="round"/>
+                <path d="M 5 45 Q 45 30 85 45 L 55 10 Z" fill="#022411" stroke="#058743" stroke-width="2" stroke-linejoin="round"/>
+                <line x1="55" y1="10" x2="25" y2="40" stroke="#058743" stroke-width="1"/>
+                <line x1="55" y1="10" x2="45" y2="35" stroke="#058743" stroke-width="1"/>
+                <line x1="55" y1="10" x2="70" y2="40" stroke="#058743" stroke-width="1"/>
+            </svg>
+            <span class="blade-text">Blade</span>
+        </div>
+        
+        <div class="ai-chat-window" id="aiChatWindow">
+            <div class="ai-chat-header">
+                <span>Blade AI Core v1.0</span>
+                <span class="close-btn" onclick="toggleAIChat()">&times;</span>
+            </div>
+            <div class="ai-chat-body">
+                <div class="ai-response-text" id="aiResponse">Initializing systemic matrix...</div>
+                <div class="ai-options" id="aiOptions"></div>
+            </div>
+        </div>
+    </div>
     <script>
         // ==========================================
         // 1. FLIP ANIMATION FOR BADGE
