@@ -176,13 +176,66 @@
             box-shadow: 0 0 20px rgba(8, 143, 143, 0.5);
         }
 
+
+        /* --- Flow: drifting water droplets in repeating gusts --- */
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            inset: -30%;
+            pointer-events: none;
+            z-index: 0;
+            background-repeat: repeat;
+            will-change: transform;
+        }
+
+        body::before {
+            opacity: 0.32;
+            background-image:
+                radial-gradient(ellipse 2px 5px at 12% 18%, rgba(180,255,255,0.72) 0 45%, transparent 75%),
+                radial-gradient(ellipse 2px 4px at 47% 63%, rgba(100,220,225,0.62) 0 45%, transparent 75%),
+                radial-gradient(ellipse 1.5px 4px at 79% 32%, rgba(210,255,255,0.65) 0 45%, transparent 75%),
+                radial-gradient(ellipse 2px 5px at 91% 82%, rgba(100,220,225,0.55) 0 45%, transparent 75%);
+            background-size: 230px 270px, 310px 350px, 280px 320px, 360px 390px;
+            animation: dropletGust 13s ease-in-out infinite;
+        }
+
+        body::after {
+            opacity: 0.2;
+            background-image:
+                radial-gradient(ellipse 1.5px 4px at 22% 40%, rgba(220,255,255,0.8) 0 45%, transparent 75%),
+                radial-gradient(ellipse 2px 6px at 68% 14%, rgba(90,210,220,0.7) 0 45%, transparent 75%),
+                radial-gradient(ellipse 1.5px 4px at 84% 71%, rgba(200,255,255,0.7) 0 45%, transparent 75%);
+            background-size: 190px 230px, 330px 370px, 250px 290px;
+            animation: dropletGust 18s ease-in-out infinite reverse;
+        }
+
+        body > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes dropletGust {
+            0%, 100% { transform: translate3d(-1.5%, -1%, 0) rotate(-1deg); }
+            25% { transform: translate3d(1%, 1.5%, 0) rotate(1deg); }
+            50% { transform: translate3d(2%, -0.5%, 0) rotate(0deg); }
+            75% { transform: translate3d(-0.5%, 1%, 0) rotate(-0.5deg); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            body::before,
+            body::after {
+                animation: none;
+            }
+        }
+
     </style>
 </head>
 <body>
 
     <hr class="sword-line">
     
-    <h1>The Final Blades</h1>
+    <h1>The Water Blades</h1>
     <p class="lore-text">"Like water, the blade shapes itself to the vessel. Formless, fluid, infinite - Choose to Flow!"</p>
 
     <hr class="sword-line">
